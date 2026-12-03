@@ -1,0 +1,104 @@
+<div class="growth-plots not-prose">
+  {{/* Sample one exponential right through Today. In the plateau scenario the
+    rate starts at that same value, then halves instead of doubling.
+  */}}
+  {{ $steps := 80 }}
+  {{ $today := 60 }}
+  {{ $doubling := 8.0 }}
+  {{ $scale := div 15.0 (sub (math.Pow 2 (div $steps $doubling)) 1) }}
+  {{ $atToday := math.Pow 2 (div $today $doubling) }}
+  {{ $todayX := add 27 (mul 244 (div (float $today) $steps)) }}
+  {{ $todayY := sub 308 (mul 18 $scale (sub $atToday 1)) }}
+  {{ $takeoff := slice }}
+  {{ $plateau := slice }}
+  {{ $plateauEnd := 0.0 }}
+  {{ range seq 0 $steps }}
+    {{ $x := add 27 (mul 244 (div (float .) $steps)) }}
+    {{ $factor := math.Pow 2 (div . $doubling) }}
+    {{ $y := sub 308 (mul 18 $scale (sub $factor 1)) }}
+    {{ $takeoff = $takeoff | append (printf "%.2f %.2f" $x $y) }}
+    {{ if ge . $today }}
+      {{ $gain := mul $scale $atToday (sub 1 (div $atToday $factor)) }}
+      {{ $plateauEnd = sub $todayY (mul 18 $gain) }}
+      {{ $plateau = $plateau | append (printf "%.2f %.2f" $x $plateauEnd) }}
+    {{ end }}
+  {{ end }}
+  {{ $history := printf "M%s" (delimit (first (add $today 1) $takeoff) " ") }}
+  {{ range $i, $scenario := slice
+    (dict "kind" "Exponential takeoff" "title" "The gains compound" "future" (printf "M%s" (delimit (after $today $takeoff) " ")) "end" "16×" "y" 38 "desc" "The dashed curve continues the same exponential rise as the solid curve, steadily steepening to the end.")
+    (dict "kind" "Eventual plateau" "title" "The gains shrink" "future" (printf "M%s" (delimit $plateau " ")) "end" (printf "%.1f×" (div (sub 326 $plateauEnd) 18)) "y" $plateauEnd "desc" "The dashed curve starts with the same slope but its gains diminish and it gradually levels off.")
+  }}
+    <figure>
+      <figcaption>
+        <small>0{{ add $i 1 }} / {{ $scenario.kind }}</small
+        ><strong>{{ $scenario.title }}</strong>
+      </figcaption>
+      <svg
+        viewBox="0 0 312 353"
+        role="img"
+        aria-label="{{ $scenario.kind }}. Both sketches have the same accelerating history up to today. {{ $scenario.desc }}"
+      >
+        <text x="27" y="18">Capability (× starting level)</text>
+        {{ range slice 0 4 8 12 16 }}
+          {{ $y := sub 326 (mul 18 .) }}
+          <line
+            x1="27"
+            x2="271"
+            y1="{{ $y }}"
+            y2="{{ $y }}"
+            stroke="currentColor"
+            stroke-opacity="0.18"
+          />
+          <text x="20" y="{{ add $y 4 }}" text-anchor="end">{{ . }}</text>
+        {{ end }}
+        <line
+          x1="{{ $todayX }}"
+          x2="{{ $todayX }}"
+          y1="38"
+          y2="326"
+          stroke="currentColor"
+          stroke-opacity=".45"
+          stroke-dasharray="2 4"
+        />
+        <text x="27" y="345">Earlier</text>
+        <text x="{{ $todayX }}" y="345" text-anchor="middle" font-weight="700">
+          Today
+        </text>
+        <text x="271" y="345" text-anchor="end">Later</text>
+        <path
+          d="{{ $history }}"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+        <g class="growth-ink">
+          <path
+            d="{{ $scenario.future }} V326 H{{ $todayX }} Z"
+            fill="currentColor"
+            fill-opacity=".09"
+          />
+          <path
+            d="{{ $scenario.future }}"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-dasharray="5 4"
+          />
+          <circle
+            cx="{{ $todayX }}"
+            cy="{{ $todayY }}"
+            r="4"
+            fill="currentColor"
+          />
+          <circle cx="271" cy="{{ $scenario.y }}" r="4" fill="currentColor" />
+          <text x="279" y="{{ add $scenario.y 4 }}" font-weight="700">
+            {{ $scenario.end }}
+          </text>
+        </g>
+      </svg>
+    </figure>
+  {{ end }}
+</div>

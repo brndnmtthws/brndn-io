@@ -8,6 +8,8 @@
       "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
+    --color-teal-300: oklch(85.5% 0.138 181.071);
+    --color-teal-700: oklch(51.1% 0.096 186.391);
     --color-blue-500: oklch(62.3% 0.214 259.815);
     --color-blue-600: oklch(54.6% 0.245 262.881);
     --color-blue-700: oklch(48.8% 0.243 264.376);
@@ -90,6 +92,7 @@
     --default-mono-font-family: var(--font-mono);
     --font-source-sans-3: "Source Sans 3", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-crimson-pro: "Crimson Pro", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
     --font-libre-baskerville: "Libre Baskerville", ui-serif, Georgia, Cambria, "Times New Roman", Times,
     serif;
     --font-fira-code: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
@@ -1034,6 +1037,9 @@
   }
   .flex-none {
     flex: none;
+  }
+  .shrink {
+    flex-shrink: 1;
   }
   .shrink-0 {
     flex-shrink: 0;
@@ -2494,6 +2500,53 @@
     &:where(.dark, .dark *) {
       color: var(--color-neutral-400);
     }
+  }
+  .growth-plots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.5rem;
+    margin-block: 2rem;
+    font-family: var(--font-source-sans-3);
+    --plot-ink: var(--color-accent-600);
+  }
+  .growth-plots figure {
+    margin: 0;
+    min-width: 0;
+    padding-top: 0.65rem;
+    border-top: 1px solid currentColor;
+    @supports (color: color-mix(in lab, red, red)) {
+      border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+    }
+  }
+  .growth-plots figure:nth-child(2) {
+    --plot-ink: var(--color-teal-700);
+  }
+  .dark .growth-plots {
+    --plot-ink: var(--color-accent-400);
+  }
+  .dark .growth-plots figure:nth-child(2) {
+    --plot-ink: var(--color-teal-300);
+  }
+  .growth-plots small, .growth-plots .growth-ink {
+    color: var(--plot-ink);
+  }
+  .growth-plots small {
+    font-size: 0.75rem;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .growth-plots strong {
+    display: block;
+    margin: 0.15rem 0 0.6rem;
+    font: 600 1.5rem/1.2 var(--font-crimson-pro);
+  }
+  .growth-plots svg {
+    display: block;
+    width: 100%;
+    fill: currentColor;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
   }
   #search-query::-webkit-search-cancel-button, #search-query::-webkit-search-decoration, #search-query::-webkit-search-results-button, #search-query::-webkit-search-results-decoration {
     display: none;

@@ -109,6 +109,51 @@
     @apply text-sm font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400;
   }
 
+  .growth-plots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1.5rem;
+    margin-block: 2rem;
+    font-family: var(--font-source-sans-3);
+    --plot-ink: var(--color-accent-600);
+  }
+  .growth-plots figure {
+    margin: 0;
+    min-width: 0;
+    padding-top: 0.65rem;
+    border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  }
+  .growth-plots figure:nth-child(2) {
+    --plot-ink: var(--color-teal-700);
+  }
+  .dark .growth-plots {
+    --plot-ink: var(--color-accent-400);
+  }
+  .dark .growth-plots figure:nth-child(2) {
+    --plot-ink: var(--color-teal-300);
+  }
+  .growth-plots small, .growth-plots .growth-ink {
+    color: var(--plot-ink);
+  }
+  .growth-plots small {
+    font-size: 0.75rem;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .growth-plots strong {
+    display: block;
+    margin: 0.15rem 0 0.6rem;
+    font: 600 1.5rem/1.2 var(--font-crimson-pro);
+  }
+  .growth-plots svg {
+    display: block;
+    width: 100%;
+    fill: currentColor;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
   /* Search */
   #search-query::-webkit-search-cancel-button,
   #search-query::-webkit-search-decoration,
