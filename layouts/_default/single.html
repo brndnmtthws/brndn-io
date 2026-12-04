@@ -20,7 +20,7 @@
     >
       {{ if and (.Params.showTableOfContents | default (.Site.Params.article.showTableOfContents | default false)) (in .TableOfContents "<ul") }}
         <div
-          class="order-first px-0 lg:order-last lg:max-w-sm lg:ltr:pl-8 lg:rtl:pr-8 mb-2 lg:mb-0"
+          class="order-first px-0 lg:order-last lg:max-w-sm lg:ltr:pl-8 lg:rtl:pr-8 mb-4 lg:mb-0"
         >
           <div class="toc ltr:pl-5 rtl:pr-5 print:hidden lg:sticky lg:top-10">
             {{ partial "toc.html" . }}

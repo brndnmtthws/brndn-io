@@ -1364,9 +1364,6 @@
   .pb-4 {
     padding-bottom: calc(var(--spacing) * 4);
   }
-  .pl-1 {
-    padding-left: var(--spacing);
-  }
   .text-center {
     text-align: center;
   }
@@ -1794,6 +1791,20 @@
   .focus\:outline-dotted:focus {
     --tw-outline-style: dotted;
     outline-style: dotted;
+  }
+  @media (width < 64rem) {
+    .max-lg\:px-3 {
+      padding-inline: calc(var(--spacing) * 3);
+    }
+    .max-lg\:py-2 {
+      padding-block: calc(var(--spacing) * 2);
+    }
+    .max-lg\:py-2\.5 {
+      padding-block: calc(var(--spacing) * 2.5);
+    }
+    .max-lg\:ps-0 {
+      padding-inline-start: 0px;
+    }
   }
   @media (width >= 40rem) {
     .sm\:col-span-1 {
@@ -2880,6 +2891,15 @@
       @media (hover: hover) {
         color: var(--color-neutral-900);
       }
+    }
+    @media (width < 64rem) {
+      min-height: calc(var(--spacing) * 9);
+    }
+    @media (width < 64rem) {
+      align-content: center;
+    }
+    @media (width < 64rem) {
+      padding-block: calc(var(--spacing) * 2);
     }
     &:where(.dark, .dark *) {
       color: var(--color-neutral-400);

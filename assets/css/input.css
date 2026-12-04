@@ -520,7 +520,7 @@
     @apply my-0 ps-0;
   }
   .prose .toc a {
-    @apply block py-1 font-source-sans-3 text-sm leading-snug font-normal text-neutral-500 no-underline hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100;
+    @apply block py-1 font-source-sans-3 text-sm leading-snug font-normal text-neutral-500 no-underline hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 max-lg:min-h-9 max-lg:content-center max-lg:py-2;
   }
   .prose .toc a[aria-current] {
     @apply font-semibold text-neutral-900 dark:text-neutral-100;
