@@ -89,7 +89,7 @@
     {{ $jsRTL := resources.Get "js/rtl.js" }}
     {{ $assets.Add "js" (slice $jsRTL) }}
   {{ end }}
-  {{ $assets.Add "js" (slice (resources.Get "js/typography.js")) }}
+  {{ $assets.Add "js" (slice (resources.Get "js/typography.js") (resources.Get "js/post-previews.js")) }}
   {{ if $assets.Get "js" }}
     {{ $bundleJS := $assets.Get "js" | resources.Concat "js/main.bundle.js" | resources.Minify | resources.Fingerprint "sha512" }}
     <script

@@ -1,0 +1,51 @@
+{{/* Collect links after Hugo has resolved ref/relref. Rendering the excerpts here
+  also lets two posts link to each other without recursive Markdown rendering.
+*/}}
+{{ $links := slice }}
+{{ range findRESubmatch `<a\s[^>]*?href="((?:https?://[^/"]+)?/posts/[^"]+)"` .Content }}
+  {{ $links = $links | append (index . 1 | htmlUnescape) }}
+{{ end }}
+{{ range $index, $href := uniq $links }}
+  {{ $url := urls.Parse $href }}
+  {{ if and $url.Host (ne $url.Host (urls.Parse site.BaseURL).Host) }}
+    {{ continue }}
+  {{ end }}
+  {{ with site.GetPage $url.Path }}
+    {{ if or (not .IsPage) (ne .Section "posts") (eq .RelPermalink $.RelPermalink) }}
+      {{ continue }}
+    {{ end }}
+    {{ $excerpt := partial "article-summary.html" (dict "page" . "lead" true) | replaceRE `</p>` " " | plainify | htmlUnescape | strings.TrimSpace }}
+    {{/* Prefer a complete thought when one fits in the preview. */}}
+    {{ with findRE `(?s)^.{40,220}[.!?][”’")]*([[:space:]]|$)` $excerpt 1 }}
+      {{ $excerpt = index . 0 }}
+    {{ else }}
+      {{ $excerpt = $excerpt | strings.Truncate 220 "…" }}
+    {{ end }}
+    <a
+      hidden
+      class="post-preview"
+      id="post-preview-{{ $index }}"
+      href="{{ $href }}"
+      tabindex="-1"
+    >
+      <div class="flex items-center justify-between text-sm text-muted">
+        {{ partial "article-meta.html" . }}
+        <span aria-hidden="true" class="text-lg leading-none text-accent"
+          >&rarr;</span
+        >
+      </div>
+      <div
+        class="mt-3 font-newsreader text-2xl leading-tight font-medium tracking-tight text-balance"
+      >
+        {{ .Title | emojify | title | markdownify }}
+      </div>
+      {{ with $excerpt }}
+        <p
+          class="mt-2 line-clamp-6 font-source-serif text-base leading-relaxed text-pretty"
+        >
+          {{ . }}
+        </p>
+      {{ end }}
+    </a>
+  {{ end }}
+{{ end }}

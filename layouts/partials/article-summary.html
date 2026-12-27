@@ -1,5 +1,5 @@
 {{/* Keep the lead's opening paragraphs separate. Skip figures and footnote links. */}}
-{{- $source := .page.Summary | replaceRE `(?s)<figure.*?(</figure>|$)` "" | replaceRE `(?s)<sup>.*?</sup>` "" -}}
+{{- $source := .page.Summary | replaceRE `(?s)<figure.*?(</figure>|$)` "" | replaceRE `(?s)<sup\b[^>]*>.*?</sup>` "" -}}
 {{- $paragraphs := findRE `(?s)<p>.*?</p>` $source 2 | default (slice $source) -}}
 {{- range $paragraphs -}}
   {{- $text := . | plainify | emojify | htmlUnescape -}}

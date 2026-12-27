@@ -128,6 +128,33 @@
     @apply decoration-accent underline-offset-4 group-hover:underline decoration-1;
   }
 
+  .post-preview {
+    @apply fixed z-40 rounded-lg border border-rule p-5 text-ink print:hidden;
+    width: min(23rem, 100% - 24px);
+    background: color-mix(in srgb, var(--color-darkly-50) 55%, white);
+    box-shadow: 0 4px 18px #25231f12, 0 12px 40px #25231f14;
+  }
+  .dark .post-preview {
+    background: #252523;
+    box-shadow: 0 10px 32px #0006;
+  }
+  .post-preview::before {
+    content: "";
+    position: absolute;
+    left: var(--pointer-x);
+    top: 0;
+    width: 14px;
+    height: 14px;
+    background: inherit;
+    border: inherit;
+    border-width: 1px 0 0 1px;
+    transform: translate(-50%, -55%) rotate(45deg);
+  }
+  .post-preview.above::before {
+    top: 100%;
+    transform: translate(-50%, -45%) rotate(225deg);
+  }
+
   .growth-plots {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));

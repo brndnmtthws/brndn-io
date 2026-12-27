@@ -906,6 +906,12 @@
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 5;
   }
+  .line-clamp-6 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 6;
+  }
   .block {
     display: block;
   }
@@ -2543,6 +2549,45 @@
         text-decoration-line: underline;
       }
     }
+  }
+  .post-preview {
+    position: fixed;
+    z-index: 40;
+    border-radius: var(--radius-lg);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    border-color: var(--color-rule);
+    padding: calc(var(--spacing) * 5);
+    color: var(--color-ink);
+    @media print {
+      display: none;
+    }
+    width: min(23rem, 100% - 24px);
+    background: color-mix(in srgb, #faf8f3 55%, white);
+    @supports (color: color-mix(in lab, red, red)) {
+      background: color-mix(in srgb, var(--color-darkly-50) 55%, white);
+    }
+    box-shadow: 0 4px 18px #25231f12, 0 12px 40px #25231f14;
+  }
+  .dark .post-preview {
+    background: #252523;
+    box-shadow: 0 10px 32px #0006;
+  }
+  .post-preview::before {
+    content: "";
+    position: absolute;
+    left: var(--pointer-x);
+    top: 0;
+    width: 14px;
+    height: 14px;
+    background: inherit;
+    border: inherit;
+    border-width: 1px 0 0 1px;
+    transform: translate(-50%, -55%) rotate(45deg);
+  }
+  .post-preview.above::before {
+    top: 100%;
+    transform: translate(-50%, -45%) rotate(225deg);
   }
   .growth-plots {
     display: grid;
