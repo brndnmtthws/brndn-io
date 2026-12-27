@@ -8,7 +8,7 @@ article:
     one: "{{ .Count }} min"
     other: "{{ .Count }} mins"
   reading_time_title: "Reading time"
-  table_of_contents: "Table of Contents"
+  table_of_contents: "Contents"
   word_count:
     one: "{{ .Count }} word"
     other: "{{ .Count }} words"
@@ -52,4 +52,4 @@ sharing:
   twitter: "Tweet on Twitter"
 
 shortcode:
-  recent_articles: "Recent posts"
+  recent_articles: "Latest"

@@ -72,27 +72,16 @@ function handleTocState() {
   const tocDetails = document.getElementById("toc-details")
   if (!tocDetails) return
 
-  const tocState = localStorage.getItem("tocState")
-  const isSmallScreen = window.innerWidth < 640 // sm breakpoint in Tailwind
-
-  // Set initial state based on screen size and stored preference
-  if (tocState !== null) {
-    tocDetails.open = tocState === "true"
-  } else {
-    tocDetails.open = !isSmallScreen
+  // The sidebar stays visible. Only remember the reader's inline disclosure.
+  const sidebar = window.matchMedia("(min-width: 64rem)")
+  const update = () => {
+    tocDetails.open =
+      sidebar.matches || localStorage.getItem("inlineToc") === "true"
   }
-
-  // Store state when toggled
+  update()
+  sidebar.addEventListener("change", update)
   tocDetails.addEventListener("toggle", () => {
-    localStorage.setItem("tocState", tocDetails.open)
-  })
-
-  // Update state on resize
-  window.addEventListener("resize", () => {
-    const newIsSmallScreen = window.innerWidth < 640
-    if (tocState === null && isSmallScreen !== newIsSmallScreen) {
-      tocDetails.open = !newIsSmallScreen
-    }
+    if (!sidebar.matches) localStorage.setItem("inlineToc", tocDetails.open)
   })
 }
 

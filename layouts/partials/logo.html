@@ -25,15 +25,15 @@
   {{- end }}
 {{- end }}
 {{- if .Site.Params.header.showTitle | default true }}
-  <div class="relative group transition hover:scale-110">
-    <a
-      class="decoration-darkly-500 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-2"
-      rel="me"
-      href="{{ "" | relLangURL }}"
-      >{{ .Site.Title | markdownify | emojify }}
+  <div
+    class="relative group font-newsreader text-[clamp(1.125rem,5.25vw,1.5rem)] leading-none font-semibold tracking-tight sm:text-3xl"
+  >
+    <a class="headline-link" rel="me" href="{{ "" | relLangURL }}"
+      >{{ site.Language.Params.Author.name | default .Site.Title | markdownify | emojify }}
     </a>
     <div
-      class="absolute top-0 -right-8 animyguy invisible group-hover:visible"
+      aria-hidden="true"
+      class="pointer-events-none absolute start-full top-1/2 ms-[0.3em] -translate-y-1/2 animyguy invisible sm:group-hover:visible"
     ></div>
   </div>
 {{- end }}

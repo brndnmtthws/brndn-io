@@ -16,7 +16,7 @@ pageRef = "about"
 weight = 10
 
 [[main]]
-name = "Posts"
+name = "Writing"
 pageRef = "posts"
 weight = 20
 

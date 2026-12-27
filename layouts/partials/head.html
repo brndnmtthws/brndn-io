@@ -51,112 +51,23 @@
     integrity="{{ $bundleCSS.Data.Integrity }}"
   />
 
-  {{/* Font Preloads */}}
+  {{/* Preload the fonts used for the masthead and opening paragraphs. */}}
   <link
     rel="preload"
-    href="/fonts/source-sans-3-latin-200-normal.woff2"
+    href="/fonts/newsreader-latin-standard-normal.woff2"
     as="font"
     type="font/woff2"
     crossorigin="anonymous"
   />
-  <link
-    rel="preload"
-    href="/fonts/source-sans-3-latin-300-normal.woff2"
-    as="font"
-    type="font/woff2"
-    crossorigin="anonymous"
-  />
-  <link
-    rel="preload"
-    href="/fonts/source-sans-3-latin-400-normal.woff2"
-    as="font"
-    type="font/woff2"
-    crossorigin="anonymous"
-  />
-  <link
-    rel="preload"
-    href="/fonts/source-sans-3-latin-500-normal.woff2"
-    as="font"
-    type="font/woff2"
-    crossorigin="anonymous"
-  />
-  <link
-    rel="preload"
-    href="/fonts/source-sans-3-latin-600-normal.woff2"
-    as="font"
-    type="font/woff2"
-    crossorigin="anonymous"
-  />
-  <link
-    rel="preload"
-    href="/fonts/source-sans-3-latin-700-normal.woff2"
-    as="font"
-    type="font/woff2"
-    crossorigin="anonymous"
-  />
-  <link
-    rel="preload"
-    href="/fonts/source-sans-3-latin-800-normal.woff2"
-    as="font"
-    type="font/woff2"
-    crossorigin="anonymous"
-  />
-  <link
-    rel="preload"
-    href="/fonts/source-sans-3-latin-900-normal.woff2"
-    as="font"
-    type="font/woff2"
-    crossorigin="anonymous"
-  />
-  <link
-    rel="preload"
-    href="/fonts/libre-baskerville-latin-400-italic.woff2"
-    as="font"
-    type="font/woff2"
-    crossorigin="anonymous"
-  />
-  <link
-    rel="preload"
-    href="/fonts/libre-baskerville-latin-400-normal.woff2"
-    as="font"
-    type="font/woff2"
-    crossorigin="anonymous"
-  />
-  <link
-    rel="preload"
-    href="/fonts/libre-baskerville-latin-700-normal.woff2"
-    as="font"
-    type="font/woff2"
-    crossorigin="anonymous"
-  />
-  <link
-    rel="preload"
-    href="/fonts/libre-baskerville-latin-ext-400-normal.woff2"
-    as="font"
-    type="font/woff2"
-    crossorigin="anonymous"
-  />
-  <link
-    rel="preload"
-    href="/fonts/libre-baskerville-latin-ext-700-normal.woff2"
-    as="font"
-    type="font/woff2"
-    crossorigin="anonymous"
-  />
-  <link
-    rel="preload"
-    href="/fonts/fira-code-latin-400-normal.woff2"
-    as="font"
-    type="font/woff2"
-    crossorigin="anonymous"
-  />
-  <link
-    rel="preload"
-    href="/lib/katex/fonts/KaTeX_Main-Regular.woff2"
-    as="font"
-    type="font/woff2"
-    crossorigin="anonymous"
-  />
+  {{ if or .IsHome .IsPage }}
+    <link
+      rel="preload"
+      href="/fonts/source-serif-4-latin-standard-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+  {{ end }}
 
   {{ $jsAppearance := resources.Get "js/appearance.js" }}
   {{ $jsAppearance = $jsAppearance | resources.Minify | resources.Fingerprint "sha512" }}
@@ -178,6 +89,7 @@
     {{ $jsRTL := resources.Get "js/rtl.js" }}
     {{ $assets.Add "js" (slice $jsRTL) }}
   {{ end }}
+  {{ $assets.Add "js" (slice (resources.Get "js/typography.js")) }}
   {{ if $assets.Get "js" }}
     {{ $bundleJS := $assets.Get "js" | resources.Concat "js/main.bundle.js" | resources.Minify | resources.Fingerprint "sha512" }}
     <script

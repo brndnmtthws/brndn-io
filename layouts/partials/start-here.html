@@ -1,7 +1,7 @@
 {{ with site.Params.homepage.startHere }}
   <section>
     <h2 class="section-label">Start here</h2>
-    <ul class="mt-4 space-y-3">
+    <ul class="mt-5 space-y-5">
       {{ range . }}
         {{ $page := site.GetPage .page }}
         {{ if not $page }}
@@ -10,11 +10,11 @@
         <li>
           <a class="group block" href="{{ $page.RelPermalink }}">
             <span
-              class="font-semibold decoration-darkly-500 group-hover:underline group-hover:underline-offset-2"
+              class="headline-link block font-newsreader text-[1.35rem] leading-tight font-medium tracking-tight text-balance"
             >
               {{ $page.Title | emojify | title }}
             </span>
-            <span class="block text-sm text-neutral-500 dark:text-neutral-400">
+            <span class="mt-0.5 block text-[0.9375rem] leading-snug text-muted">
               {{ .description }}
             </span>
           </a>

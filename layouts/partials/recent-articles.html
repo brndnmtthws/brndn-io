@@ -4,38 +4,34 @@
   <h2 class="section-label">
     {{ i18n "shortcode.recent_articles" | emojify }}
   </h2>
-  {{/* The newest post leads with a long excerpt; the rest follow as compact rows. */}}
+  {{/* The newest post leads with its opening paragraphs. */}}
   {{ with index $pages 0 }}
-    <article class="mt-6">
+    <article class="mt-4">
       <a class="group block" href="{{ .RelPermalink }}">
-        <h3
-          class="text-balance text-3xl font-extrabold leading-tight decoration-darkly-500 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4"
-        >
+        <h3 class="page-title headline-link">
           {{ .Title | emojify | title }}
         </h3>
-        <div class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
+        <div class="mt-2 text-sm text-muted">
           {{ partial "article-meta.html" . }}
         </div>
-        <p
-          class="mt-3 font-libre-baskerville text-base leading-7 text-stone-700 dark:text-stone-300"
-        >
-          {{ partial "article-summary.html" (dict "page" . "length" 420) }}
-        </p>
         <div
-          class="mt-3 font-semibold decoration-darkly-500 group-hover:underline group-hover:decoration-2 group-hover:underline-offset-2"
+          class="mt-4 space-y-3 font-source-serif text-lg leading-relaxed text-pretty sm:text-[1.1875rem]"
         >
+          {{ partial "article-summary.html" (dict "page" . "lead" true) }}
+        </div>
+        <div class="mt-4 text-base font-medium text-accent">
           Continue reading &rarr;
         </div>
       </a>
     </article>
-    <hr class="my-8 border-darkly-200 dark:border-darkly-800" />
+    <hr class="my-7 border-rule" />
   {{ end }}
   {{ range after 1 $pages }}
     {{ partial "article-row.html" (dict "page" . "summary" true) }}
   {{ end }}
   <div class="mt-8">
     <a
-      class="font-semibold decoration-darkly-500 hover:underline hover:decoration-2 hover:underline-offset-2"
+      class="text-base font-medium text-accent hover:underline hover:underline-offset-4"
       href="{{ "posts" | relLangURL }}"
     >
       All {{ $recent.TotalNumberOfElements }} posts &rarr;

@@ -10,16 +10,15 @@
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-crimson-pro:
     "Crimson Pro", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-libre-baskerville:
-    "Libre Baskerville", ui-serif, Georgia, Cambria, "Times New Roman", Times,
-    serif;
+  --font-newsreader: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-source-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-mono:
     "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
   --font-fira-code:
     "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
-  --color-darkly-50: oklch(96.14% 0.001 286.38);
+  --color-darkly-50: #faf8f3;
   --color-darkly-100: oklch(92.85% 0.003 286.35);
   --color-darkly-200: oklch(84.92% 0.004 286.31);
   --color-darkly-300: oklch(77.46% 0.007 286.23);
@@ -29,15 +28,26 @@
   --color-darkly-700: oklch(41.09% 0.008 286.03);
   --color-darkly-800: oklch(29.79% 0.004 286.18);
   --color-darkly-900: oklch(17.81% 0.002 286.19);
-  --color-darkly-950: oklch(8.6% 0.006 285.17);
+  --color-darkly-950: #191918;
   --color-accent-400: oklch(78% 0.11 65);
-  --color-accent-600: oklch(55% 0.13 45);
+  --color-accent-600: oklch(51% 0.13 45);
+  --color-ink: #25231f;
+  --color-muted: #67635c;
+  --color-rule: #d9d4ca;
+  --color-accent: var(--color-accent-600);
 
   --theme-color-light: var(--color-darkly-50);
   --theme-color-dark: var(--color-darkly-950);
 }
 
 @layer base {
+  .dark {
+    --color-ink: #ebe7df;
+    --color-muted: #b6b0a6;
+    --color-rule: #44423e;
+    --color-accent: var(--color-accent-400);
+  }
+
   *,
   ::after,
   ::before,
@@ -104,9 +114,18 @@
     @apply h-[1em] w-[1em];
   }
 
-  /* Small uppercase heading above a homepage section */
+  .page-title {
+    @apply font-newsreader font-medium tracking-[-0.02em] text-balance;
+    font-size: clamp(2.5rem, 6vw, 3.5rem);
+    line-height: 1.06;
+  }
+
   .section-label {
-    @apply text-sm font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400;
+    @apply text-[0.8125rem] font-semibold uppercase tracking-[0.15em] text-accent;
+  }
+
+  .headline-link {
+    @apply decoration-accent underline-offset-4 group-hover:underline decoration-1;
   }
 
   .growth-plots {
@@ -174,17 +193,6 @@
   }
 
   /* RTL support */
-  .prose blockquote {
-    @apply rtl:border-l-0 rtl:border-r-4 rtl:pr-4;
-  }
-  .prose ul > li,
-  .prose ol > li {
-    @apply rtl:mr-7 rtl:pl-0 rtl:pr-2;
-  }
-  .prose ol > li:before,
-  .prose ul > li:before {
-    @apply rtl:left-auto rtl:right-1;
-  }
   .prose thead td:first-child,
   .prose thead th:first-child {
     @apply rtl:pr-0;
@@ -194,20 +202,11 @@
     @apply rtl:pl-0;
   }
 
-  /* Adjust first child within prose */
-  .prose div.min-w-0.max-w-prose > *:first-child {
-    @apply mt-3;
-  }
-
   /* Table of Contents */
   .toc {
-    max-height: 100vh;
+    max-height: calc(100vh - 3rem);
     overflow-y: auto;
   }
-  .toc ul > li {
-    @apply rtl:mr-0;
-  }
-
   /* Code Copy */
   .highlight-wrapper {
     @apply block;
@@ -238,10 +237,10 @@
   }
 
   @supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
-    .subhead > p:first-of-type::first-letter {
+    .drop-cap > p:first-child::first-letter {
       -webkit-initial-letter: 2;
       initial-letter: 2;
-      @apply pr-2;
+      @apply pr-2 font-newsreader font-medium;
     }
   }
 
@@ -476,24 +475,18 @@
     }
   }
 
-  /* Dark-mode body copy: one step brighter than the typography default. */
-  .prose {
-    --tw-prose-invert-body: var(--color-stone-200);
-  }
-
-  /* Wrap long URLs and email addresses instead of overflowing narrow screens. */
   .prose {
     @apply break-words;
+    --tw-prose-body: var(--color-ink);
+    --tw-prose-headings: var(--color-ink);
+    --tw-prose-quotes: var(--color-ink);
+    --tw-prose-bullets: var(--color-muted);
   }
 
   .prose p {
     @apply text-pretty;
   }
-  .prose h1,
-  h2,
-  h3,
-  h4,
-  h6 {
+  .prose :is(h1, h2, h3, h4, h5, h6) {
     @apply text-balance;
   }
 
@@ -505,8 +498,149 @@
     @apply my-0;
   }
 
-  .subhead > p:first-of-type {
-    @apply mt-0;
+  .prose .subhead {
+    @apply font-source-serif;
+    font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
+    line-height: 1.7;
+    --tw-prose-links: var(--color-ink);
+    --tw-prose-counters: var(--color-muted);
+    --tw-prose-th-borders: var(--color-rule);
+    --tw-prose-td-borders: color-mix(in srgb, var(--color-rule) 65%, transparent);
+  }
+
+  .subhead > :is(p, ul, ol) {
+    font-variant-numeric: oldstyle-nums proportional-nums;
+  }
+  .subhead :is(code, pre, table, sup) {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .essay .initialism {
+    font-family: "Essay Small Caps", var(--font-source-serif);
+    font-size: 1.06em;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.035em;
+    line-height: 1;
+  }
+  .essay .punctuation {
+    padding-inline: 0.05em;
+  }
+  .subhead p {
+    hanging-punctuation: first;
+  }
+  .subhead > p {
+    margin-block: 0.85em;
+  }
+  .subhead :where(h1, h2, h3, h4) {
+    @apply font-newsreader font-medium tracking-tight;
+    line-height: 1.16;
+    margin-block: 1.65em 0.4em;
+    break-after: avoid;
+  }
+  .subhead h2 {
+    @apply italic;
+    font-size: 1.7em;
+  }
+  .subhead h3 {
+    font-size: 1.35em;
+  }
+
+  /* Keep a shared text edge, with a little extra space after the numbers. */
+  .subhead :is(ul, ol) {
+    --marker-gap: 0em;
+    padding-inline-start: calc(1.3em - var(--marker-gap));
+    margin-block: 0.6em 1em;
+    line-height: 1.55;
+  }
+  .subhead ol {
+    --marker-gap: 0.14em;
+  }
+  .subhead ol:is([start], :has(> li:nth-child(10))) {
+    padding-inline-start: calc(1.85em - var(--marker-gap));
+  }
+  .subhead p:has(+ :is(ul, ol)) {
+    margin-block-end: 0;
+  }
+  .subhead li {
+    padding-inline-start: var(--marker-gap);
+    margin-block: 0;
+  }
+  .subhead li + li,
+  .subhead li > :is(ul, ol) {
+    margin-block: 0.28em 0;
+  }
+  .subhead li > p {
+    margin-block: 0;
+  }
+  .subhead li > p + p,
+  .subhead li + li:has(> p) {
+    margin-block-start: 0.55em;
+  }
+  .subhead ul > li::marker {
+    color: color-mix(in srgb, var(--color-ink) 35%, var(--color-muted));
+    font-size: 0.85em;
+  }
+  .subhead ol > li::marker {
+    font-size: 0.92em;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .subhead > :first-child,
+  .subhead :is(h1, h2, h3, h4) + :is(p, ul, ol) {
+    margin-block-start: 0;
+  }
+
+  .subhead :is(p, li, td, th) a {
+    font-weight: inherit;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, var(--color-accent) 65%, transparent);
+    text-underline-offset: 0.19em;
+  }
+  .subhead :is(p, li, td, th) a:hover {
+    text-decoration-color: var(--color-accent);
+  }
+  .subhead sup:has(> .footnote-ref) {
+    font-size: 0.67em;
+  }
+
+  .subhead blockquote {
+    @apply border-s border-rule ps-5 font-newsreader font-normal italic;
+    font-size: 1.15em;
+    line-height: 1.45;
+    margin-block: 1.2em;
+  }
+  .subhead blockquote p {
+    margin-block: 0.65em;
+  }
+  .subhead blockquote p::before,
+  .subhead blockquote p::after {
+    content: none;
+  }
+  .subhead blockquote:has(+ p > cite) {
+    margin-block-end: 0;
+  }
+  .subhead blockquote + p:has(> cite),
+  .subhead blockquote cite {
+    @apply font-source-sans-3 text-base leading-snug text-muted not-italic;
+  }
+  .subhead blockquote + p:has(> cite) {
+    @apply mt-2 ps-5;
+  }
+  .subhead blockquote + p > cite {
+    font-style: inherit;
+  }
+  .subhead :is(figcaption, .footnotes) {
+    @apply font-source-sans-3 text-base leading-relaxed text-muted;
+  }
+  .essay > hr {
+    @apply my-10 h-auto overflow-visible border-0 text-center text-muted;
+  }
+  .essay > hr::before {
+    content: "∗  ∗  ∗";
+    white-space: pre;
+  }
+  .essay > p:last-child::after,
+  .essay > p:has(+ .footnotes)::after {
+    content: "\00a0■";
+    @apply text-[0.65em] text-accent;
   }
 
   /* Table of contents: quiet links, with the section being read emphasised. */
@@ -520,15 +654,15 @@
     @apply my-0 ps-0;
   }
   .prose .toc a {
-    @apply block py-1 font-source-sans-3 text-sm leading-snug font-normal text-neutral-500 no-underline hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 max-lg:min-h-9 max-lg:content-center max-lg:py-2;
+    @apply block py-1 font-source-sans-3 text-[0.9375rem] leading-snug font-normal text-muted no-underline hover:text-ink max-lg:min-h-9 max-lg:content-center max-lg:py-2;
   }
   .prose .toc a[aria-current] {
-    @apply font-semibold text-neutral-900 dark:text-neutral-100;
+    @apply font-semibold text-ink;
   }
 
   /* Accent: underline and hover colour of links in body copy. */
   .prose a {
-    @apply decoration-accent-600 underline-offset-2 hover:text-accent-600 dark:decoration-accent-400 dark:hover:text-accent-400;
+    @apply decoration-accent underline-offset-[0.16em] hover:text-accent;
   }
 
   /* Charts keep a readable height on narrow screens instead of scaling with width. */
@@ -929,57 +1063,42 @@
   src: url(/fonts/berkeley-mono-bold-oblique.woff2) format("woff2");
 }
 
-/* libre-baskerville-latin-400-normal */
+/* Fontsource variable Latin fonts with weight and optical size axes. */
 @font-face {
-  font-family: "Libre Baskerville";
+  font-family: "Newsreader";
   font-style: normal;
   font-display: swap;
-  font-weight: 400;
-  src:
-    url(/fonts/libre-baskerville-latin-400-normal.woff2) format("woff2"),
-    url(/fonts/libre-baskerville-latin-400-normal.woff) format("woff");
+  font-weight: 200 800;
+  src: url(/fonts/newsreader-latin-standard-normal.woff2) format("woff2");
 }
 
-/* libre-baskerville-latin-700-normal */
 @font-face {
-  font-family: "Libre Baskerville";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src:
-    url(/fonts/libre-baskerville-latin-700-normal.woff2) format("woff2"),
-    url(/fonts/libre-baskerville-latin-700-normal.woff) format("woff");
-}
-
-/* libre-baskerville-latin-ext-400-normal */
-@font-face {
-  font-family: "Libre Baskerville";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 400;
-  src:
-    url(/fonts/libre-baskerville-latin-ext-400-normal.woff2) format("woff2"),
-    url(/fonts/libre-baskerville-latin-ext-400-normal.woff) format("woff");
-}
-
-/* libre-baskerville-latin-ext-700-normal */
-@font-face {
-  font-family: "Libre Baskerville";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 700;
-  src:
-    url(/fonts/libre-baskerville-latin-ext-700-normal.woff2) format("woff2"),
-    url(/fonts/libre-baskerville-latin-ext-700-normal.woff) format("woff");
-}
-
-/* libre-baskerville-latin-400-italic */
-@font-face {
-  font-family: "Libre Baskerville";
+  font-family: "Newsreader";
   font-style: italic;
   font-display: swap;
-  font-weight: 400;
-  src:
-    url(/fonts/libre-baskerville-latin-400-italic.woff2) format("woff2"),
-    url(/fonts/libre-baskerville-latin-400-italic.woff) format("woff");
+  font-weight: 200 800;
+  src: url(/fonts/newsreader-latin-standard-italic.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url(/fonts/source-serif-4-latin-standard-normal.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url(/fonts/source-serif-4-latin-standard-italic.woff2) format("woff2");
+}
+
+/* Source Serif 4.004, A–Z with c2sc, weight 400, optical size 16 (OFL). */
+@font-face {
+  font-family: "Essay Small Caps";
+  font-display: swap;
+  src: url(/fonts/essay-small-caps.woff2) format("woff2");
 }

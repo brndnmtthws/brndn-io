@@ -3,7 +3,7 @@
     {{ if .Params.showBreadcrumbs | default (.Site.Params.list.showBreadcrumbs | default false) }}
       {{ partial "breadcrumbs.html" . }}
     {{ end }}
-    <h1 class="mt-0 text-4xl font-extrabold text-stone-900 dark:text-stone-100">
+    <h1 class="page-title">
       {{ .Title }}
     </h1>
   </header>

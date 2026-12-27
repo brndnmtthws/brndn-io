@@ -1,11 +1,17 @@
-{{/* Plain-text excerpt of a post with figures (and their captions) removed. "length" takes that many characters from the full text instead of the default summary. */}}
-{{ $source := .page.Summary }}
-{{ with .length }}
-  {{ $source = $.page.Content }}
-{{ end }}
-{{/* A summary can end inside a figure, so the closing tag is optional. */}}
-{{ $text := $source | replaceRE `(?s)<figure.*?(</figure>|$)` "" | plainify }}
-{{ with .length }}
-  {{ $text = $text | truncate . }}
-{{ end }}
-{{ return ($text | emojify) }}
+{{/* Keep the lead's opening paragraphs separate. Skip figures and footnote links. */}}
+{{- $source := .page.Summary | replaceRE `(?s)<figure.*?(</figure>|$)` "" | replaceRE `(?s)<sup>.*?</sup>` "" -}}
+{{- $paragraphs := findRE `(?s)<p>.*?</p>` $source 2 | default (slice $source) -}}
+{{- range $paragraphs -}}
+  {{- $text := . | plainify | emojify | htmlUnescape -}}
+  {{- if $.lead -}}
+    <p>{{ $text }}</p>
+  {{- else -}}
+    {{/* Use a complete opening sentence for the smaller links. */}}
+    {{- with findRE `(?s)^.+?[.!?][”’")]*([[:space:]]|$)` $text 1 -}}
+      {{- index . 0 -}}
+    {{- else -}}
+      {{- $text -}}
+    {{- end -}}
+    {{- break -}}
+  {{- end -}}
+{{- end -}}

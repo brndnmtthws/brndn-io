@@ -138,15 +138,15 @@ function executeQuery(term) {
       return `<li class="mb-2 group">
         <a class="flex items-center px-3 py-2 rounded-md appearance-none bg-neutral-100 dark:bg-neutral-700 focus:bg-darkly-100 group-hover:bg-darkly-100 dark:group-hover:bg-darkly-900 dark:focus:bg-darkly-900 focus:outline-dotted focus:outline-transparent focus:outline-2" href="${value.item.permalink}" tabindex="0">
           <div class="grow">
-            <div class="-mb-1 text-lg font-bold">${value.item.title}</div>
+            <div class="font-newsreader text-xl font-medium">${value.item.title}</div>
             <div class="text-sm text-neutral-500 dark:text-neutral-400">${value.item.section}${value.item.date == null ? "" : `<span class="px-2 text-darkly-500">&middot;</span>${value.item.date}</span>`}</div>
-            <div class="text-sm font-libre-baskerville font-thin">${value.item.summary}</div>
+            <div class="text-base font-source-serif">${value.item.summary}</div>
           </div>
           <div class="ml-2 ltr:block rtl:hidden text-neutral-500">&rarr;</div>
           <div class="mr-2 ltr:hidden rtl:block text-neutral-500">&larr;</div>
         </a>
       </li>`
-    }).join("");
+    }).join("")
     hasResults = true
   } else {
     resultsHTML = ""

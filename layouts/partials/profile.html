@@ -1,46 +1,34 @@
 {{ $author := site.Language.Params.Author }}
-{{/* On phones the portrait sits beside the name; from sm up it spans the whole intro. */}}
 <header
-  class="not-prose mt-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 sm:mt-6 sm:gap-x-8 md:gap-x-10 xl:grid-cols-[minmax(0,38rem)_auto] xl:justify-between"
+  class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-3 sm:gap-x-6 sm:gap-y-2"
 >
-  <h1 class="text-2xl font-extrabold">
+  <h1 class="sr-only">
     {{ $author.name | default site.Title }}
   </h1>
   {{ with $author.image }}
     {{ with resources.Get . }}
-      <div class="col-start-2 row-start-1 sm:row-span-4">
+      <a href="{{ "about" | relLangURL }}" class="sm:row-span-2">
         {{ $alt := $author.name | default "Author" }}
-        {{ $class := "block h-20 w-20 rounded-full object-cover object-top sm:h-36 sm:w-36 md:h-44 md:w-44 lg:h-52 lg:w-52" }}
-        {{ $lazy := site.Params.enableImageLazyLoading | default true }}
+        {{ $class := "block size-16 rounded-full object-cover object-top sm:size-24" }}
         {{ $webp := site.Params.enableImageWebp | default true }}
-        {{ partial "picture.html" (dict "img" . "alt" $alt "class" $class "lazy" $lazy "webp" $webp) }}
-      </div>
+        {{ partial "picture.html" (dict "img" (.Resize "288x") "alt" $alt "class" $class "webp" $webp) }}
+      </a>
     {{ end }}
   {{ end }}
   {{ with $author.headline }}
     <p
-      class="col-span-2 col-start-1 mt-3 text-balance font-libre-baskerville text-3xl leading-tight text-stone-900 sm:col-span-1 sm:text-4xl sm:leading-tight xl:text-5xl xl:leading-[1.15] dark:text-stone-100"
-    >
-      {{ . | markdownify | emojify }}
-    </p>
-  {{ end }}
-  {{ with $author.bio }}
-    <p
-      class="col-span-2 col-start-1 mt-4 text-neutral-500 sm:col-span-1 dark:text-neutral-400"
+      class="max-w-xl text-balance font-newsreader text-[1.35rem] leading-[1.2] tracking-[-0.015em] sm:self-end sm:text-[1.7rem] lg:text-3xl"
     >
       {{ . | markdownify | emojify }}
     </p>
   {{ end }}
   <div
-    class="col-span-2 col-start-1 mt-5 flex items-center gap-x-4 sm:col-span-1"
+    class="col-span-2 flex items-center gap-x-2 text-[0.9375rem] leading-snug text-muted sm:col-span-1 sm:self-start sm:text-base"
   >
-    <a
-      class="font-semibold decoration-darkly-500 hover:underline hover:decoration-2 hover:underline-offset-2"
-      href="{{ "about" | relLangURL }}"
-    >
-      About me &rarr;
-    </a>
-    <div class="text-2xl">
+    {{ with $author.bio }}
+      <p class="text-pretty">{{ . | markdownify | emojify }}</p>
+    {{ end }}
+    <div class="shrink-0 text-lg">
       {{ partialCached "author-links.html" . }}
     </div>
   </div>

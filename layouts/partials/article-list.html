@@ -3,7 +3,7 @@
   {{ if .Params.showBreadcrumbs | default (.Site.Params.list.showBreadcrumbs | default false) }}
     {{ partial "breadcrumbs.html" . }}
   {{ end }}
-  <h1 class="mt-0 text-4xl font-extrabold text-slate-900 dark:text-slate-100">
+  <h1 class="page-title">
     {{ .Title }}
   </h1>
 </header>
@@ -21,20 +21,19 @@
       </div>
     </div>
   {{ end }}
-  <div class="min-h-0 min-w-0 max-w-prose grow font-libre-baskerville">
+  <div class="min-h-0 min-w-0 max-w-prose grow font-source-serif">
     {{ .Content | emojify }}
   </div>
 </section>
 {{ if .Data.Pages }}
-  <section>
+  <section class="max-w-prose">
     {{ if $.Params.groupByYear | default ($.Site.Params.list.groupByYear | default true) }}
       {{ range .Pages.GroupByDate "2006" }}
         <h2
-          class="mt-10 text-2xl font-bold text-neutral-700 first:mt-8 dark:text-neutral-300"
+          class="section-label mt-10 mb-4 border-b border-rule pb-2 first:mt-8"
         >
           {{ .Key }}
         </h2>
-        <hr class="w-36 border-dotted border-neutral-400" />
         {{ range .Pages }}
           {{ partial "article-row.html" (dict "page" . "shortDate" true) }}
         {{ end }}
