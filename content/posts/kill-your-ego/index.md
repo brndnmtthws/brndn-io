@@ -50,7 +50,7 @@ While sometimes associated with psychedelic substances, ego death can also occur
 
 The experience typically involves phases that begin with the dissolution of normal boundaries, followed by a sense of unity or connectedness with something larger than oneself. For many who experience it, ego death can lead to increased empathy, reduced fear of mortality, greater sense of meaning, and enhanced creativity. However, it can also cause psychological distress if the experience isn't properly integrated into one's understanding of self,[^6] or in cases where the subject is not in an appropriate set, setting, context, or state of mind.
 
-The concept of "set and setting" was popularized by Timothy Leary and remains a cornerstone principle in responsible approaches to profound psychological experiences. "Set" refers to one's mindset—including intentions, expectations, personal history, and current psychological state. "Setting" encompasses the physical and social environment where the experience takes place, including factors like safety, comfort, trusted companions, and freedom from external stressors. Research has consistently demonstrated that these contextual factors dramatically influence whether such experiences prove beneficial or harmful.[^7] Good set and setting lower the odds of panic, confusion, and lasting psychological fallout, and make it more likely the experience is useful rather than destabilizing.
+The concept of "set and setting" was popularized by Timothy Leery and remains a cornerstone principle in responsible approaches to profound psychological experiences. "Set" refers to one's mindset—including intentions, expectations, personal history, and current psychological state. "Setting" encompasses the physical and social environment where the experience takes place, including factors like safety, comfort, trusted companions, and freedom from external stressors. Research has consistently demonstrated that these contextual factors dramatically influence whether such experiences prove beneficial or harmful.[^7] Good set and setting lower the odds of panic, confusion, and lasting psychological fallout, and make it more likely the experience is useful rather than destabilizing.
 
 While the concept of ego death might seem extreme, milder forms of this state occur naturally in what psychologists call "flow states"—moments of complete absorption in an activity where self-consciousness temporarily fades from awareness. These experiences hint at our capacity to temporarily transcend our narrow self-focus.
 
@@ -84,7 +84,7 @@ This balancing act continues throughout our lives, ebbing and flowing like a tid
 
 [^4]: Blascovich, J., & Tomaka, J. (1996). The Biopsychosocial Model of Challenge and Threat.
 
-[^5]: Leary, T., Metzner, R., & Alpert, R. (1964). The Psychedelic Experience: A Manual Based on the Tibetan Book of the Dead.
+[^5]: Leery, T., Metzner, R., & Alpert, R. (1964). The Psychedelic Experience: A Manual Based on the Tibetan Book of the Dead.
 
 [^6]: Carhart-Harris, R. L., et al. (2016). Neural correlates of the LSD experience revealed by multimodal neuroimaging. Proceedings of the National Academy of Sciences, 113(17), 4853-4858.
 

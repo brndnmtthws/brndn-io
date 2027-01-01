@@ -30,7 +30,7 @@ If you know me personally, you might roll your eyes at hearing this refrain agai
 and for that, I sincerely apologize. But since adopting this perspective, I've found
 myself rarely disappointed. It's wonderful when things exceed expectations, but
 anticipating that everything will align perfectly with your desires is a direct
-path to discontentment.
+path to discontent.
 
 This insight isn't remotely novel. It's essentially a modern reframing of ancient
 wisdom found across philosophical and spiritual traditions spanning millennia. The

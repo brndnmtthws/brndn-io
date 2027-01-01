@@ -83,7 +83,7 @@ The Japanese idiom _mono no aware_ translates to "the pathos of things," describ
 
 So much of what we think of as beauty is less a specific thing, but rather a way we feel in a particular moment. It's why people love to share their smartphone sunset photos, even knowing they won't have the same meaning to anyone else. While you can see the beauty in that particular sunset because you were there and felt it, to anyone else it might just be another sunset photo clogging up their feed.
 
-What's beautiful to you yesterday might not be beautiful to you today. Our tastes change over time: perhaps you used to love the taste of wine, and maybe today the thought of it makes you feel ill. People we previously saw as unattractive might suddenly look beautiful once we see a different side of them—their kindness, their humor, their passion. People who we once revered or admired for their beauty might start to look ugly once we glimpse their darker sides.
+What's beautiful to you yesterday might not be beautiful to you today. Our tastes change over time: perhaps you used to love the taste of wine, and maybe today the thought of it makes you feel ill. People we previously saw as unattractive might suddenly look beautiful once we see a different side of them—their kindness, their humor, their passion. People who we once reversed or admired for their beauty might start to look ugly once we glimpse their darker sides.
 
 Beauty is, in this sense, never truly universal or permanent. Beauty is tethered to a time and a place, a particular observer in a particular moment.
 

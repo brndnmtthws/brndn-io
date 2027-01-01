@@ -71,7 +71,7 @@ Van Gogh sold just one painting during his lifetime, yet his work now hangs in t
 
 ## Art Is Expression
 
-At its core, art is about expression. It's about taking the intangible thoughts, feelings, and experiences that swirl inside us and giving them form. Sometimes it's just easier to communicate in colours, shapes, sounds, rythms, beats, images, forms, textures, tastes, words, metaphors, allegory, music, or something else.
+At its core, art is about expression. It's about taking the intangible thoughts, feelings, and experiences that swirl inside us and giving them form. Sometimes it's just easier to communicate in colours, shapes, sounds, rhythms, beats, images, forms, textures, tastes, words, metaphors, allegory, music, or something else.
 
 Jeremy Clarkson's segment from Top Gear is art in its own right, and although I find gushing over cars to be cringe-worthy–Jeremy irritates me at times–Jeremy Clarkson is indeed an artist.
 

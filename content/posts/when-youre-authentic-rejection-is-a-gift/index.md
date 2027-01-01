@@ -25,7 +25,7 @@ tags:
   - emotional-resilience
 ---
 
-Rejection stings in a way that's hard to brace for. Whether or not it gets easier
+Rejection strings in a way that's hard to brace for. Whether or not it gets easier
 with age and experience remains an open question—the anticipation of rejection rarely
 prepares us for how it lands when it actually happens.
 

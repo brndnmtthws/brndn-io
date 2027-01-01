@@ -30,7 +30,7 @@ Each season in the city announces itself distinctly. Spring brings the sweet sce
 
 Despite my winter aversion, I've found small rituals that make it bearable—even enjoyable. I've learned to appreciate the quiet solitude of early morning walks when fresh snow muffles the city's usual clamor. There's something magical about watching the steam rise from my coffee cup against the backdrop of frost-covered windows. And I've discovered that winter offers the perfect excuse to explore the city's countless museums and cozy bookstores I tend to bypass during warmer months.
 
-If we think of the seasons as part of an annual cycle that resembles a sine wave, oscillating between cool and warm, then winter is the trough and summer is the peak. By March, the first mild day feels almost absurdly good in a way it never would in September.
+If we think of the seasons as part of an annual cycle that resembles a sine wave, oscillating between cool and warm, then winter is the through and summer is the peak. By March, the first mild day feels almost absurdly good in a way it never would in September.
 
 Some places are better at leaning into this than others. Nordic countries have "hygge," all candles and wool and making a dark winter night feel intentional. Japanese culture marks the seasons more explicitly too, through festivals, foods, and aesthetics; I like that winter gets its own attention instead of being treated as dead time between autumn and spring.
 
